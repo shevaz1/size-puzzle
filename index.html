@@ -26,9 +26,9 @@
   .icon svg { width: 22px; height: 22px; }
 
   /* 구역마다 바닥, 벽, 틀 색을 바꾼다. */
-  .w0 { --f1: #d5e3b6; --f2: #ccdcab; --wall: #4f7d45; --tray: #b9cf98; --tray-d: #9db87a; --page: #FFF7E8; }
-  .w1 { --f1: #f4e4c0; --f2: #edd9af; --wall: #878c3a; --tray: #e3cd99; --tray-d: #cbb279; --page: #FFF4E3; }
-  .w2 { --f1: #e3ddf2; --f2: #d8d0ec; --wall: #6c5ca3; --tray: #c6bbe0; --tray-d: #a99ccb; --page: #F7F3FC; }
+  .w0 { --f1: #d5e3b6; --f2: #ccdcab; --wall: #5a8540; --tray: #b9cf98; --tray-d: #9db87a; --page: #FFF7E8; }
+  .w1 { --f1: #f4e4c0; --f2: #edd9af; --wall: #5a8540; --tray: #e3cd99; --tray-d: #cbb279; --page: #FFF4E3; }
+  .w2 { --f1: #e3ddf2; --f2: #d8d0ec; --wall: #5a8540; --tray: #c6bbe0; --tray-d: #a99ccb; --page: #F7F3FC; }
 
   /* 놀이판 조각. 첫 화면 그림과 게임이 같이 쓴다. */
   .tray { padding: 7px; border-radius: 22px; background: var(--tray); box-shadow: 0 4px 0 var(--tray-d), 0 10px 18px #0000001a; }
@@ -39,36 +39,27 @@
     background-image: linear-gradient(to right, #ffffff59 2px, transparent 2px), linear-gradient(to bottom, #ffffff59 2px, transparent 2px);
     background-size: var(--s) var(--s); }
   .cell { position: absolute; }
-  .wall { background-color: var(--wall);
-    background-image: radial-gradient(circle at 28% 30%, #ffffff24 0 9%, transparent 10%),
-      radial-gradient(circle at 70% 62%, #ffffff14 0 12%, transparent 13%),
-      radial-gradient(circle at 60% 22%, #0000001a 0 7%, transparent 8%); }
-  .wall.edge { box-shadow: inset 0 -6px 0 #0000001c; }
-  .gap::before, .gap::after { content: ""; position: absolute; background: #b9824f; border-radius: 30%;
-    box-shadow: inset 0 -4px 0 #00000022, inset 0 3px 0 #ffffff33; }
-  .gap.h::before { left: 4%; right: 4%; top: 0; height: 27%; }
-  .gap.h::after { left: 4%; right: 4%; bottom: 0; height: 27%; }
-  .gap.v::before { top: 4%; bottom: 4%; left: 0; width: 27%; }
-  .gap.v::after { top: 4%; bottom: 4%; right: 0; width: 27%; }
+  img { display: block; pointer-events: none; -webkit-user-drag: none; }
+  .cell img, .item img, .chick img, .deco img, #here img, #legend img, #sizeChip img { width: 100%; height: 100%; object-fit: contain; }
+  .wall { background-color: var(--wall); }
+  .wall img { object-fit: fill; transform: scale(1.07); }
+  .gate img { object-fit: fill; }
+  .gate.v img { transform: rotate(90deg); }
+  .plate img { transform: scale(.9); }
+  .door img.o, .door.open img.c { display: none; }
+  .door.open img.o { display: block; }
   .item { position: absolute; transition: left .12s ease-out, top .12s ease-out; }
-  .item svg, .chick svg { width: 100%; height: 100%; overflow: visible; }
+  .float img { transform: scale(.8); transform-origin: 50% 92%; }
+  .crate img { transform: scale(.92); transform-origin: 50% 96%; }
+  .hole img { transform: scale(.88); }
   .item .in { width: 100%; height: 100%; transition: transform .22s ease-in, opacity .22s; }
   .float .in { animation: float 2.2s ease-in-out infinite; }
   @keyframes float { 50% { transform: translateY(-5%); } }
   .eaten .in { transform: scale(1.5); opacity: 0; animation: none; }
   .sink .in { transform: scale(.15) rotate(40deg); opacity: 0; transition-duration: .3s; }
-  .hole .in { border-radius: 50%; width: 72%; height: 60%; margin: 22% 14% 0; background: #2f3b2c; box-shadow: inset 0 6px 0 #1b2419; }
   .hole.filled .in { transform: scale(0); opacity: 0; transition-duration: .3s; }
   .crate { z-index: 2; }
-  .crack .in { background: color-mix(in srgb, var(--wall) 68%, #fff); border-radius: 16%; box-shadow: inset 0 -6px 0 #0000001c; }
   .broken .in { transform: scale(1.3) rotate(10deg); opacity: 0; transition-duration: .28s; }
-  .plate::before { content: ""; position: absolute; inset: 15%; border-radius: 22%; background: #dd68512b;
-    box-shadow: inset 0 0 0 3px var(--coral); transition: background .15s; }
-  .plate.down::before { background: #dd6851b0; }
-  .door::before { content: ""; position: absolute; inset: 6% 8%; border-radius: 12%; transform-origin: 50% 100%;
-    background: repeating-linear-gradient(90deg, var(--coral) 0 15%, #0000 15% 28.3%); box-shadow: inset 0 0 0 4px #b84e3a;
-    transition: transform .2s, opacity .2s; }
-  .door.open::before { transform: scaleY(.16); opacity: .45; }
   .chick { position: absolute; z-index: 3; transition: left .12s ease-out, top .12s ease-out; }
   .chick .bob { width: 100%; height: 100%; animation: bob 1.1s ease-in-out infinite; }
   @keyframes bob { 50% { transform: translateY(-4%) scaleY(1.03); } }
@@ -84,12 +75,14 @@
   @keyframes nudge { 50% { opacity: .35; } }
 
   /* 첫 화면 */
-  #home { flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 24px; }
+  #home { flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 24px; }
   #homeMute { position: absolute; top: 16px; right: 16px; }
   #mark { text-align: center; line-height: 1; }
   #mark .big { font-size: clamp(42px, 12.5vw, 60px); font-weight: 900; letter-spacing: -1.5px; }
   #mark .tiny { margin-top: 10px; font-size: clamp(15px, 4.4vw, 20px); font-weight: 800; letter-spacing: 7px; }
   #mark .ko { margin-top: 14px; font-size: 15px; font-weight: 700; opacity: .7; }
+  #hero { width: min(100%, 460px); max-height: 40vh; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 26px;
+    box-shadow: 0 6px 0 #304a361f, 0 16px 28px #304a3626; }
   #copy { font-size: 15px; font-weight: 700; text-align: center; opacity: .85; }
   #homeBtns { display: flex; flex-direction: column; gap: 12px; width: min(280px, 100%); }
   #homeBtns .btn { width: 100%; height: 60px; font-size: 19px; border-radius: 30px; }
@@ -120,7 +113,6 @@
   .node svg { width: 13px; height: 13px; }
   #here { position: absolute; width: 52px; height: 52px; margin: -86px 0 0 -26px; pointer-events: none; z-index: 2;
     animation: hop 1s ease-in-out infinite; }
-  #here svg { width: 100%; height: 100%; }
   @keyframes hop { 50% { transform: translateY(-8px); } }
   #openAll { position: absolute; left: 0; right: 0; bottom: 14px; margin: 0 auto; width: max-content; border: 0;
     background: #ffffffb0; font-size: 12px; padding: 6px 12px; border-radius: 999px; }
@@ -152,7 +144,7 @@
   #moves { min-width: 50px; padding: 5px 0; border-radius: 999px; background: #cfe0ae; text-align: center; font-size: 16px; font-weight: 900; }
   #legend { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; font-size: 12px; font-weight: 700; opacity: .7; min-height: 20px; }
   #legend span { display: flex; align-items: center; gap: 4px; }
-  #legend svg { width: 20px; height: 20px; }
+  #legend img, #legend svg { width: 22px; height: 22px; }
 
   #win { position: fixed; inset: 0; background: #304a3699; display: none; align-items: center; justify-content: center;
     z-index: 9; overflow: hidden; }
@@ -172,7 +164,7 @@
 <div id="home" class="screen w0">
   <button id="homeMute" class="icon" aria-label="소리"></button>
   <div id="mark"><div class="big">BIG STEPS,</div><div class="tiny">TINY DOOR</div><div class="ko">큰 걸음, 작은 문</div></div>
-  <div class="tray"><div id="scene" class="board"></div></div>
+  <img id="hero" src="art/home-hero.webp" alt="큰 병아리가 상자를 밀고, 작은 병아리가 집 문 앞에 서 있다">
   <div id="copy">커져야 길을 열고, 작아져야 집에 간다.</div>
   <div id="homeBtns"><button id="play" class="btn"></button><button id="pick">스테이지 선택</button></div>
 </div>
@@ -264,10 +256,18 @@ const ART = {
   bulb: ico('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.3 1 2.2h5.2c0-.9.4-1.7 1-2.2A6 6 0 0 0 12 3z"/>'),
   arrow: `<svg viewBox="0 0 24 24"><path d="M5 12h12M12 6l6 6l-6 6" fill="none" stroke="#DD6851" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
 };
+// 게임 그림은 art 폴더의 파일을 쓴다. 출처는 art/README.md.
+const img = (n, cls) => `<img src="art/${n}.webp" alt=""${cls ? ` class="${cls}"` : ''}>`;
+Object.assign(ART, {
+  chick: img('chick'), A: img('apple'), M: img('mushroom'), C: img('crate'), E: img('home'), crack: img('cracked-wall'),
+  hedge: img('hedge'), gate: img('narrow-gate'), pit: img('pit'), plate: img('pressure-plate'),
+  door: img('door-closed', 'c') + img('door-open', 'o'),
+  bush: img('bush'), flower: img('daisy'), stone: img('stone'), appletree: img('apple-tree'),
+});
 const WORLDS = [
-  { name: '풀밭', deco: ['tree', 'bush', 'flower', 'flower'] },
-  { name: '사과 과수원', deco: ['appletree', 'hay', 'A', 'appletree'] },
-  { name: '버섯 숲', deco: ['pine', 'M', 'star', 'pine'] },
+  { name: '풀밭', deco: ['bush', 'flower', 'stone', 'flower'] },
+  { name: '사과 과수원', deco: ['appletree', 'bush', 'A', 'appletree'] },
+  { name: '버섯 숲', deco: ['M', 'stone', 'M', 'bush'] },
 ];
 const PER = 8, DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const worldOf = i => Math.min(WORLDS.length - 1, Math.floor(i / PER));
@@ -349,15 +349,15 @@ function paint(board, g, s, onItem) {
     if (t === '#') {
       const r = Math.round(s * 0.3) + 'px';
       const c = (a, b) => (!wall(x + a, y) && !wall(x, y + b)) ? r : '0';
-      d.className = 'cell wall' + (wall(x, y + 1) ? '' : ' edge');
+      d.className = 'cell wall'; d.innerHTML = ART.hedge;
       d.style.borderRadius = `${c(-1, -1)} ${c(1, -1)} ${c(1, 1)} ${c(-1, 1)}`;
     } else if (t === 'G') {
       // 위나 아래가 벽이면 좌우로 지나는 틈, 아니면 위아래로 지나는 틈으로 그린다.
-      d.className = 'cell gap ' + (wall(x, y - 1) || wall(x, y + 1) ? 'h' : 'v');
+      d.className = 'cell gate' + (wall(x, y - 1) || wall(x, y + 1) ? '' : ' v'); d.innerHTML = ART.gate;
     } else if (t === 'D') {
-      d.className = 'cell door';
+      d.className = 'cell door'; d.innerHTML = ART.door;
     } else if (t === 'T' || t === 'c') {
-      d.className = 'cell plate'; d.dataset.k = k;
+      d.className = 'cell plate'; d.dataset.k = k; d.innerHTML = ART.plate;
       if (t === 'c') {
         // 발판 위에 놓인 상자는 발판과 상자를 따로 그린다.
         const cr = document.createElement('div');
@@ -368,7 +368,7 @@ function paint(board, g, s, onItem) {
       }
     } else {
       d.className = 'item ' + { A: 'float', M: 'float', C: 'crate', H: 'hole', K: 'crack', E: '' }[t];
-      d.innerHTML = `<div class="in">${t === 'H' ? '' : t === 'K' ? ART.crack : ART[t]}</div>`;
+      d.innerHTML = `<div class="in">${t === 'H' ? ART.pit : t === 'K' ? ART.crack : ART[t]}</div>`;
       if (t !== 'E' && onItem) onItem(k, d);
     }
     board.appendChild(d);
@@ -378,13 +378,6 @@ function paint(board, g, s, onItem) {
 /* ---------- 첫 화면 ---------- */
 function showHome() {
   show('home');
-  // 큰 병아리는 상자를 밀고, 작은 병아리는 좁은 문을 지나 집으로 간다.
-  const g = ['.......', '..C.G.E'].map(r => r.split(''));
-  const s = Math.floor(Math.min(58, (innerWidth - 62) / 7)), sc = $('scene');
-  paint(sc, g, s);
-  const big = chickEl(true), small = chickEl(false);
-  place(big, 1, 1, s); place(small, 5, 1, s);
-  sc.appendChild(big); sc.appendChild(small);
   $('play').textContent = cleared() ? '이어하기' : '게임 시작';
 }
 $('play').onclick = () => { sfx.tap(); load(cleared() ? nextOpen() : 0); };
@@ -468,7 +461,7 @@ function load(i) {
   $('legend').innerHTML = [
     [[ART.A, '커져'], [ART.M, '작아져'], [ART.C, '클 때만 밀려'], [ART.E, '작을 때만']],
     [[ART.crack, '금 간 벽: 클 때 밀면 부서져']],
-    [['<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="#dd68512b" stroke="#DD6851" stroke-width="2.5"/></svg>', '발판에 상자를 올리면 문이 열려']],
+    [[ART.plate, '발판에 상자를 올리면 문이 열려']],
   ][worldOf(i)].map(([icon, text]) => `<span>${icon}${text}</span>`).join('');
   build();
 }
