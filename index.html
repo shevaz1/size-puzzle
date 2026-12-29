@@ -74,6 +74,51 @@
   #arrow svg { width: 58%; height: 58%; padding: 9%; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px #00000033; }
   @keyframes nudge { 50% { opacity: .35; } }
 
+  /* 손맛: 튀는 조각, 판 흔들림, 상자 눌림, 성장 고리, 말풍선 */
+  .spark { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; z-index: 4; pointer-events: none;
+    animation: spark .45s ease-out forwards; }
+  @keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+  .ring { position: absolute; border-radius: 50%; border: 5px solid var(--yellow); z-index: 4; pointer-events: none;
+    animation: ring .42s ease-out forwards; }
+  @keyframes ring { from { transform: scale(.4); opacity: 1; } to { transform: scale(2.9); opacity: 0; } }
+  .tray.punch { animation: punch .2s ease-out; }
+  @keyframes punch { 35% { transform: scale(1.03); } }
+  .tray.thud { animation: thud .16s; }
+  @keyframes thud { 30% { transform: translateY(3px); } }
+  .shove img { animation: shove .2s ease-out; }
+  @keyframes shove { 40% { transform: scale(1.02, .8); } }
+  .chick.boom .bob { animation: boom .34s ease-out; }
+  @keyframes boom { 35% { transform: scale(1.32); } }
+  .door.flash img { animation: boom .34s ease-out; }
+  .plate.down { box-shadow: inset 0 0 0 4px var(--yellow); border-radius: 20%; background: #f6ca5640; }
+  .bubble { position: absolute; z-index: 5; width: 46px; height: 46px; margin: -52px 0 0 0; padding: 7px; border-radius: 50%; background: #fff;
+    box-shadow: 0 3px 10px #0000002e; pointer-events: none; animation: bubble 1.1s ease-out forwards; }
+  .bubble img { width: 100%; height: 100%; object-fit: contain; }
+  @keyframes bubble { 0% { transform: scale(.3); opacity: 0; } 14% { transform: scale(1.1); opacity: 1; } 22% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
+  #coach { height: 40px; display: none; align-items: center; justify-content: center; gap: 6px; }
+  #coach svg { width: 38px; height: 38px; }
+  #coach .hand { animation: sway 1.3s ease-in-out infinite; }
+  @keyframes sway { 0%, 100% { transform: translateX(-22px); } 50% { transform: translateX(22px); } }
+  #coach kbd { width: 34px; height: 34px; border-radius: 9px; background: #fff; box-shadow: 0 3px 0 #304a3633, inset 0 0 0 2px #304a3626;
+    display: flex; align-items: center; justify-content: center; font: inherit; font-size: 16px; font-weight: 900; }
+  #chips { display: flex; gap: 8px; align-items: center; }
+  #plates { height: 38px; padding: 0 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 2px #304a3614;
+    font-size: 14px; font-weight: 900; display: flex; align-items: center; }
+  .tool.glow i { background: var(--yellow); animation: glow .8s ease-in-out infinite; }
+  @keyframes glow { 50% { transform: scale(1.1); } }
+  #modeTag { margin-top: 10px; display: none; padding: 5px 12px; border-radius: 999px; background: var(--ink); color: var(--ivory);
+    font-size: 12px; font-weight: 800; width: max-content; margin-left: auto; margin-right: auto; }
+  #pvWrap { margin: 2px 0 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; opacity: .9; }
+  #preview { padding: 5px; border-radius: 14px; }
+  #preview .board { border-radius: 10px; }
+  #logView { position: fixed; inset: 0; background: #304a3699; display: none; align-items: center; justify-content: center; z-index: 10; padding: 16px; }
+  #logCard { background: var(--ivory); border-radius: 22px; padding: 18px; width: min(560px, 100%); display: flex; flex-direction: column; gap: 12px; }
+  #logCard h2 { margin: 0; font-size: 18px; font-weight: 900; }
+  #logText { width: 100%; height: 46vh; border: 0; border-radius: 12px; padding: 12px; font: 12.5px/1.6 ui-monospace, Menlo, monospace;
+    background: #fff; color: var(--ink); resize: none; user-select: text; -webkit-user-select: text; }
+  #logCard .row { display: flex; gap: 8px; justify-content: flex-end; }
+  #logCard .btn { height: 44px; padding: 0 16px; font-size: 14px; }
+
   /* 첫 화면 */
   #home { flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 24px; }
   #homeMute { position: absolute; top: 16px; right: 16px; }
@@ -151,10 +196,11 @@
   #card { background: var(--ivory); border-radius: 26px; padding: 26px 28px 22px; text-align: center; z-index: 1;
     box-shadow: 0 6px 0 #0000002b; animation: pop .35s cubic-bezier(.3, 1.7, .5, 1); }
   @keyframes pop { from { transform: scale(.5); opacity: 0; } }
-  #card h2 { margin: 0 0 12px; font-size: 22px; font-weight: 900; }
-  #stars { font-size: 40px; letter-spacing: 4px; line-height: 1; color: #304a3624; }
+  #card h2 { margin: 0 0 10px; font-size: 26px; font-weight: 900; }
+  #next { height: 58px; padding: 0 34px; font-size: 19px; }
+  #stars { font-size: 28px; letter-spacing: 4px; line-height: 1; color: #304a3624; }
   #stars b { color: #f0b72f; font-weight: 400; text-shadow: 0 2px 0 #c98f1a; }
-  #wintext { margin: 12px 0 18px; font-size: 15px; font-weight: 700; opacity: .8; }
+  #wintext { margin: 8px 0 14px; font-size: 15px; font-weight: 700; opacity: .8; }
   #card .row { display: flex; gap: 10px; justify-content: center; }
   .conf { position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 3px; animation: fall linear forwards; }
   @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
@@ -163,27 +209,32 @@
 <body>
 <div id="home" class="screen w0">
   <button id="homeMute" class="icon" aria-label="소리"></button>
-  <div id="mark"><div class="big">BIG STEPS,</div><div class="tiny">TINY DOOR</div><div class="ko">큰 걸음, 작은 문</div></div>
+  <div id="mark"><div class="big">BIG STEPS,</div><div class="tiny">TINY DOOR</div><div class="ko">큰 걸음, 작은 문</div><div id="modeTag"></div></div>
   <img id="hero" src="art/home-hero.webp" alt="큰 병아리가 상자를 밀고, 작은 병아리가 집 문 앞에 서 있다">
   <div id="copy">커져야 길을 열고, 작아져야 집에 간다.</div>
   <div id="homeBtns"><button id="play" class="btn"></button><button id="pick">스테이지 선택</button></div>
 </div>
 
 <div id="map" class="screen">
-  <div id="mapTop"><button id="mapBack" class="icon" aria-label="처음으로"></button><span class="t">스테이지</span><span id="prog"></span></div>
+  <div id="mapTop"><button id="mapBack" class="icon" aria-label="처음으로"></button><span class="t">스테이지</span><span id="prog"></span><button id="logBtn" class="icon" aria-label="플레이 기록"></button></div>
   <div id="mapIn"></div>
 </div>
 
 <div id="game" class="screen">
   <div id="gTop"><button id="back" class="icon" aria-label="지도"></button><div id="gTitle"></div><button id="mute" class="icon" aria-label="소리"></button></div>
-  <div id="status"><span id="sizeChip"><i></i><span></span></span><span id="goal"></span></div>
+  <div id="status"><div id="chips"><span id="sizeChip"><i></i><span></span></span><span id="plates"></span></div><span id="goal"></span></div>
   <div class="tray"><div id="board" class="board"></div></div>
+  <div id="coach"></div>
   <div id="msg"></div>
   <div id="legend"></div>
   <div id="bar"><button id="undo" class="tool"><i></i>되돌리기</button><button id="reset" class="tool"><i></i>다시</button><button id="hintBtn" class="tool"><i></i>힌트</button><div id="movesBox">걸음<span id="moves">0</span></div></div>
 </div>
 
+<div id="logView"><div id="logCard"><h2>플레이 기록</h2><textarea id="logText" readonly></textarea>
+  <div class="row"><button id="logClear" class="btn sec">지우기</button><button id="logClose" class="btn sec">닫기</button><button id="logCopy" class="btn">복사</button></div></div></div>
+
 <div id="win"><div id="card"><h2>집에 도착!</h2><div id="stars"></div><p id="wintext"></p>
+  <div id="pvWrap">다음 판<div id="preview" class="tray"><div id="pvBoard" class="board"></div></div></div>
   <div class="row"><button id="toMap" class="btn sec">지도</button><button id="next" class="btn">다음 판</button></div></div></div>
 
 <script src="game.js"></script>
@@ -272,13 +323,22 @@ const WORLDS = [
 const PER = 8, DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const worldOf = i => Math.min(WORLDS.length - 1, Math.floor(i / PER));
 const DEV = location.hash === '#dev';
+// 주소 끝이 #pulse면 실험판(성장 펄스 규칙), #classic이면 같은 실험판을 기존 규칙으로 연다. 저장도 따로 한다.
+const MODE = location.hash === '#pulse' ? 'pulse' : location.hash === '#classic' ? 'classic' : 'main';
+const MODE_NAME = { main: '본판', pulse: '실험 B · 성장 펄스', classic: '실험판 · 기존 규칙' }[MODE];
+RULES.pulse = MODE === 'pulse';
+const LV = MODE === 'main' ? LEVELS : EXP_LEVELS, LPAR = MODE === 'main' ? PAR : EXP_PAR[MODE];
+const SAVE = MODE === 'main' ? 'size-puzzle-stars-v3' : 'size-puzzle-stars-' + MODE;
+const COARSE = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+addEventListener('hashchange', () => location.reload());
 
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
 };
 // 판 구성이 바뀔 때마다 저장 키를 새로 쓴다. 그대로 남은 1번 판의 별만 옮긴다.
-let stars = JSON.parse(store.get('size-puzzle-stars-v3') || 'null');
+let stars = JSON.parse(store.get(SAVE) || 'null');
+if (!stars && MODE !== 'main') stars = {};
 if (!stars) {
   const old = JSON.parse(store.get('size-puzzle-stars-v2') || store.get('size-puzzle-stars') || '{}');
   stars = old[0] ? { 0: old[0] } : {};
@@ -313,7 +373,7 @@ const sfx = {
 
 const unlocked = i => openAll || i === 0 || !!stars[i - 1];
 const starRow = n => '<b>★</b>'.repeat(n) + '★'.repeat(3 - n);
-const nextOpen = () => { const i = LEVELS.findIndex((_, k) => unlocked(k) && !stars[k]); return i < 0 ? LEVELS.length - 1 : i; };
+const nextOpen = () => { const i = LV.findIndex((_, k) => unlocked(k) && !stars[k]); return i < 0 ? LV.length - 1 : i; };
 const cleared = () => Object.keys(stars).length;
 
 function show(name) {
@@ -379,6 +439,7 @@ function paint(board, g, s, onItem) {
 function showHome() {
   show('home');
   $('play').textContent = cleared() ? '이어하기' : '게임 시작';
+  $('modeTag').style.display = MODE === 'main' ? 'none' : 'block'; $('modeTag').textContent = MODE_NAME;
 }
 $('play').onclick = () => { sfx.tap(); load(cleared() ? nextOpen() : 0); };
 $('pick').onclick = () => { sfx.tap(); showMap(); };
@@ -386,13 +447,13 @@ $('homeMute').onclick = toggleSound;
 
 /* ---------- 지도 ---------- */
 function drawMap() {
-  const n = LEVELS.length, W = Math.min(innerWidth, 460), STEP = 104, TOP = 240, BOTTOM = 150;
+  const n = LV.length, W = Math.min(innerWidth, 460), STEP = 104, TOP = 240, BOTTOM = 150;
   const Ht = TOP + (n - 1) * STEP + BOTTOM, box = $('mapIn');
   const pt = i => [W / 2 + Math.sin(i * 1.05 + 0.4) * W * 0.27, Ht - BOTTOM - i * STEP];
   box.style.width = W + 'px'; box.style.height = Ht + 'px';
   // 아래에서 위로 풀밭, 과수원, 버섯 숲 순서로 바탕색이 바뀐다.
   box.style.background = 'linear-gradient(to top, #e6eed3 0%, #e6eed3 29%, #f8ecd2 37%, #f8ecd2 62%, #ebe6f6 70%, #ebe6f6 100%)';
-  const pts = [[W / 2, Ht - 40], ...LEVELS.map((_, i) => pt(i)), [W / 2, 110]];
+  const pts = [[W / 2, Ht - 40], ...LV.map((_, i) => pt(i)), [W / 2, 110]];
   let d = `M${pts[0][0]} ${pts[0][1]}`;
   for (let i = 0; i < pts.length - 1; i++) {
     const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
@@ -404,7 +465,7 @@ function drawMap() {
     <path d="${d}" fill="none" stroke="#dcc9a0" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 15"/></svg>`;
   // 길 반대편에 꾸밈을 놓는다. 위치는 판 번호로 정해서 다시 그려도 같다.
   const rnd = k => { const x = Math.sin(k * 127.1) * 43758.5; return x - Math.floor(x); };
-  LEVELS.forEach((_, i) => {
+  LV.forEach((_, i) => {
     const [x, y] = pt(i), w = WORLDS[worldOf(i)], side = x > W / 2 ? -1 : 1;
     for (let j = 0; j < 2; j++) {
       const kind = w.deco[Math.floor(rnd(i * 3 + j) * w.deco.length)];
@@ -416,11 +477,11 @@ function drawMap() {
       if (Math.abs(cx + s / 2 - x) < 58 + s / 2 && Math.abs(dy + s / 2 - y) < 70) continue;
       html += `<div class="deco" style="left:${cx}px;top:${dy}px;width:${s}px;height:${s}px">${ART[kind]}</div>`;
     }
-    if (i % PER === 0) html += `<div class="zone" style="top:${y + 56}px">${worldOf(i) + 1}구역 · ${w.name}</div>`;
+    if (i % PER === 0) html += `<div class="zone" style="top:${y + 56}px">${MODE === 'main' ? `${worldOf(i) + 1}구역 · ${w.name}` : MODE_NAME}</div>`;
   });
   html += `<div class="deco" style="left:${W / 2 - 58}px;top:16px;width:116px;height:116px">${ART.E}</div>`;
   const here = nextOpen();
-  LEVELS.forEach((_, i) => {
+  LV.forEach((_, i) => {
     const [x, y] = pt(i), open = unlocked(i);
     const cls = !open ? 'lock' : i === here && !stars[i] ? 'cur' : '';
     html += `<button class="node ${cls}" data-i="${i}" style="left:${x}px;top:${y}px" aria-label="${i + 1}판">${i + 1}${!open ? ART.lock : stars[i] ? `<i>${starRow(stars[i])}</i>` : ''}</button>`;
@@ -451,14 +512,49 @@ $('mapIn').addEventListener('click', e => {
 });
 
 /* ---------- 게임 ---------- */
-function load(i) {
-  cur = i; state = parseLevel(LEVELS[i]); history = [];
+// 글 설명 없이 해 보게 하는 판: 본판 1번과 실험판 전부.
+const isQuiet = i => MODE !== 'main' || i === 0;
+
+/* 플레이 기록. 이 기기 안에만 남고 밖으로 보내지 않는다. */
+const LOGKEY = 'size-puzzle-log';
+let log = [], entry = null;
+try { log = JSON.parse(store.get(LOGKEY) || '[]'); } catch (e) {}
+const saveLog = () => store.set(LOGKEY, JSON.stringify(log.slice(-400)));
+function logStart(i, again) {
+  if (again && entry && entry.lv === i + 1 && !entry.clear) { entry.reset++; saveLog(); return; }
+  // 방금 깬 판의 바로 다음 판을 열었으면 "다음 판을 눌렀다"로 적는다.
+  if (entry && entry.clear && entry.lv === i) entry.next = 1;
+  entry = { m: MODE, lv: i + 1, t: Date.now(), dur: null, clear: 0, moves: 0, undo: 0, reset: 0, hint: 0, bump: 0, next: 0 };
+  log.push(entry); saveLog();
+}
+function logNote(field) {
+  if (!entry) return;
+  if (field) entry[field]++;
+  if (!entry.clear) { entry.moves = history.length; entry.dur = Date.now() - entry.t; }
+  saveLog();
+}
+function logText() {
+  const name = { main: '본판', pulse: '실험B(펄스)', classic: '실험판(기존)' };
+  const at = t => new Date(t).toLocaleTimeString('en-GB');
+  const rows = log.map(e => [`${name[e.m]} ${e.lv}판`, `${at(e.t)} 시작`, e.clear ? '성공' : '못 끝냄',
+    e.dur == null ? '-' : Math.round(e.dur / 1000) + '초', `${e.moves}걸음`,
+    `되돌리기 ${e.undo} 다시 ${e.reset} 힌트 ${e.hint} 막힘 ${e.bump}`, e.clear ? (e.next ? '다음 판 누름' : '다음 판 안 누름') : ''].join(' | '));
+  const last = log[log.length - 1];
+  return [`큰 걸음, 작은 문 플레이 기록 (${new Date().toLocaleString('ko-KR')})`,
+    `기기: ${COARSE ? '터치' : '키보드·마우스'}, 화면 ${innerWidth}×${innerHeight}`, '',
+    ...rows, '', last ? `마지막으로 한 판: ${name[last.m]} ${last.lv}판 (${last.clear ? '성공' : '끝내지 못함'})` : '아직 기록이 없어'].join('\n');
+}
+
+function load(i, again) {
+  logStart(i, again);
+  cur = i; state = parseLevel(LV[i]); history = [];
   show('game');
   $('game').className = 'screen w' + worldOf(i);
-  $('gTitle').innerHTML = `<small>${WORLDS[worldOf(i)].name} · ${i + 1}판</small><b>${LEVELS[i].name}</b>`;
-  $('goal').textContent = LEVELS[i].hint || '병아리를 집으로 데려가.';
+  const quiet = isQuiet(i);
+  $('gTitle').innerHTML = `<small>${MODE === 'main' ? WORLDS[worldOf(i)].name : MODE_NAME} · ${i + 1}판</small><b>${LV[i].name}</b>`;
+  $('goal').textContent = quiet ? '' : (LV[i].hint || '병아리를 집으로 데려가.');
   // 뜻풀이는 그 구역에서 새로 나온 것만 보여 준다.
-  $('legend').innerHTML = [
+  $('legend').innerHTML = quiet ? '' : [
     [[ART.A, '커져'], [ART.M, '작아져'], [ART.C, '클 때만 밀려'], [ART.E, '작을 때만']],
     [[ART.crack, '금 간 벽: 클 때 밀면 부서져']],
     [[ART.plate, '발판에 상자를 올리면 문이 열려']],
@@ -469,23 +565,17 @@ function load(i) {
 // 현재 상태를 통째로 다시 그린다. 판을 열 때와 되돌릴 때만 쓴다.
 function build() {
   const g = state.grid;
-  size = Math.floor(Math.min((innerWidth - 42) / g[0].length, (innerHeight - 350) / g.length, 76));
+  size = Math.floor(Math.min((innerWidth - 42) / g[0].length, (innerHeight - 370) / g.length, 76));
   items = new Map();
   paint($('board'), g, size, (k, el) => items.set(k, el));
   player = chickEl(state.big);
   place(player, state.px, state.py, size);
   $('board').appendChild(player);
   $('msg').textContent = ''; $('msg').className = ''; hintStage = 0;
+  $('undo').classList.remove('glow');
+  // 첫 판, 첫 걸음 전에는 글 없이 조작 그림만 보여 준다.
+  $('coach').style.display = cur === 0 && !cleared() && !history.length ? 'flex' : 'none';
   hud();
-  if (cur === 0 && !cleared() && !history.length) {
-    const touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
-    $('msg').className = 'coach';
-    $('msg').textContent = touch ? '화면을 밀어서 한 칸씩 움직여' : '방향키로 한 칸씩 움직여';
-    const a = document.createElement('div');
-    a.id = 'arrow'; a.innerHTML = ART.arrow;
-    place(a, state.px + 1, state.py, size);
-    $('board').appendChild(a);
-  }
 }
 
 // 문과 발판의 모습을 지금 상태에 맞춘다.
@@ -504,22 +594,51 @@ function hud() {
   $('sizeChip').className = state.big ? 'big' : '';
   $('sizeChip').firstChild.innerHTML = ART.chick;
   $('sizeChip').lastChild.textContent = state.big ? '큼' : '작음';
+  let all = 0, down = 0;
+  for (const row of state.grid) for (const c of row) { if (c === 'T') all++; else if (c === 'c') { all++; down++; } }
+  $('plates').style.display = all ? 'flex' : 'none';
+  $('plates').textContent = `발판 ${down}/${all}`;
 }
 
+// 못 움직인 까닭. 글과, 글 없이 보여 줄 그림을 같이 돌려준다.
 function why(dx, dy) {
   const g = state.grid, t = g[state.py + dy][state.px + dx];
-  if (t === 'G' && state.big) return '몸이 커서 좁은 문을 못 지나가';
-  if (t === 'E' && state.big) return '집 문이 작아. 버섯을 먹고 와';
-  if (t === 'H') return '구덩이야. 상자를 밀어 넣어 메워';
-  if (t === 'K') return '작아서 금 간 벽을 못 부숴. 사과를 먹고 와';
-  if (t === 'D') return '문이 닫혀 있어. 발판에 상자를 올려';
-  if (t !== 'C' && t !== 'c') return '';
-  if (!state.big) return '작아서 상자를 못 밀어. 사과를 먹고 와';
+  if (t === 'G' && state.big) return { text: '몸이 커서 좁은 문을 못 지나가', icon: ART.M };
+  if (t === 'E' && state.big) return { text: '집 문이 작아. 버섯을 먹고 와', icon: ART.M };
+  if (t === 'H') return { text: '구덩이야. 상자를 밀어 넣어 메워', icon: ART.C };
+  if (t === 'K') return { text: '작아서 금 간 벽을 못 부숴. 사과를 먹고 와', icon: ART.A };
+  if (t === 'D') return { text: '문이 닫혀 있어. 발판에 상자를 올려', icon: ART.plate };
+  if (t !== 'C' && t !== 'c') return { text: '' };
+  if (!state.big) return { text: '작아서 상자를 못 밀어. 사과를 먹고 와', icon: ART.A };
   const b = g[state.py + dy * 2] && g[state.py + dy * 2][state.px + dx * 2];
-  return b === 'A' || b === 'M' ? '상자는 빈 칸으로만 밀려. 먼저 먹어 치워' : '상자가 더는 안 밀려';
+  return { text: b === 'A' || b === 'M' ? '상자는 빈 칸으로만 밀려. 먼저 먹어 치워' : '상자가 더는 안 밀려' };
 }
 
 function clearHint() { hintStage = 0; const a = $('arrow'); if (a) a.remove(); }
+
+/* 손맛용 효과. 전부 그림만 얹는 것이라 입력을 막지 않는다. */
+function burst(x, y, color) {
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div'), a = i / 12 * 6.283;
+    p.className = 'spark';
+    p.style.cssText = `left:${(x + 0.5) * size}px;top:${(y + 0.5) * size}px;background:${color};--dx:${Math.cos(a) * size}px;--dy:${Math.sin(a) * size}px`;
+    $('board').appendChild(p); setTimeout(() => p.remove(), 460);
+  }
+}
+function ring(x, y) {
+  const r = document.createElement('div');
+  r.className = 'ring';
+  r.style.cssText = `left:${x * size}px;top:${y * size}px;width:${size}px;height:${size}px`;
+  $('board').appendChild(r); setTimeout(() => r.remove(), 430);
+}
+function kick(cls) { const t = $('board').parentNode; t.classList.remove('punch', 'thud'); void t.offsetWidth; t.classList.add(cls); }
+function bubble(icon) {
+  document.querySelectorAll('.bubble').forEach(b => b.remove());
+  const b = document.createElement('div');
+  b.className = 'bubble'; b.innerHTML = icon;
+  b.style.left = state.px * size + (size - 46) / 2 + 'px'; b.style.top = state.py * size + 'px';
+  $('board').appendChild(b); setTimeout(() => b.remove(), 1100);
+}
 
 function step(dx, dy) {
   if (screen !== 'game' || state.won) return;
@@ -527,36 +646,69 @@ function step(dx, dy) {
   const t = prev.grid[ny] && prev.grid[ny][nx];
   const next = move(prev, dx, dy);
   if (!next) {
-    $('msg').className = ''; $('msg').textContent = why(dx, dy);
+    const r = why(dx, dy);
+    $('msg').className = ''; $('msg').textContent = isQuiet(cur) ? '' : r.text;
+    if (r.icon) { bubble(r.icon); logNote('bump'); }
     player.classList.remove('shake'); void player.offsetWidth; player.classList.add('shake');
     sfx.no();
     return;
   }
   history.push(prev); state = next; $('msg').textContent = ''; $('msg').className = ''; clearHint();
+  $('coach').style.display = 'none';
   const k = nx + ',' + ny;
   if (t === 'A' || t === 'M') {
     const el = items.get(k); items.delete(k);
     el.classList.add('eaten'); setTimeout(() => el.remove(), 240);
-    if (prev.big !== next.big) (next.big ? sfx.grow : sfx.shrink)(); else sfx.move();
+    if (prev.big !== next.big) {
+      (next.big ? sfx.grow : sfx.shrink)();
+      burst(nx, ny, next.big ? '#F6CA56' : '#9A84C4'); kick('punch');
+      player.classList.remove('boom'); void player.offsetWidth; player.classList.add('boom');
+    } else sfx.move();
   } else if (t === 'K') {
     const el = items.get(k); items.delete(k);
     el.classList.add('broken'); setTimeout(() => el.remove(), 300);
-    sfx.crack();
-  } else if (t === 'C' || t === 'c') {
-    const bx = nx + dx, by = ny + dy, bk = bx + ',' + by, el = items.get(k);
-    items.delete(k); place(el, bx, by, size);
-    if (prev.grid[by][bx] === 'H') {
-      const hole = items.get(bk); items.delete(bk);
-      setTimeout(() => { el.classList.add('sink'); hole.classList.add('filled'); }, 110);
-      setTimeout(() => { el.remove(); hole.remove(); }, 430);
-      sfx.fill();
-    } else { items.set(bk, el); sfx.push(); }
-    if (doorsOpen(prev.grid) !== doorsOpen(next.grid)) setTimeout(sfx.door, 90);
-  } else sfx.move();
+    burst(nx, ny, '#cdbb9a'); kick('thud'); sfx.crack();
+  } else if (t !== 'C' && t !== 'c') sfx.move();
+
+  // 상자는 규칙이 알려 준 대로 따라 그린다. 직접 민 것과 성장 펄스로 밀린 것이 같은 길을 탄다.
+  const pulse = next.ev.some(e => e.type === 'pulse');
+  if (pulse) ring(nx, ny);
+  const pushes = next.ev.filter(e => e.type === 'push');
+  pushes.forEach(e => {
+    const fk = e.from.join(','), tk = e.to.join(','), el = items.get(fk);
+    items.delete(fk);
+    el.style.transitionDelay = pulse ? '.1s' : '0s';
+    place(el, e.to[0], e.to[1], size);
+    el.classList.remove('shove'); void el.offsetWidth; el.classList.add('shove');
+    if (e.fill) {
+      const hole = items.get(tk); items.delete(tk);
+      setTimeout(() => { el.classList.add('sink'); hole.classList.add('filled'); }, pulse ? 210 : 110);
+      setTimeout(() => { el.remove(); hole.remove(); }, pulse ? 530 : 430);
+    } else items.set(tk, el);
+  });
+  if (pushes.length) {
+    kick('thud');
+    setTimeout(pushes.some(e => e.fill) ? sfx.fill : sfx.push, pulse ? 100 : 0);
+    if (doorsOpen(prev.grid) !== doorsOpen(next.grid)) {
+      // 발판이 다 눌리면 문이 한 박자 늦게 열리며 튄다.
+      setTimeout(() => {
+        sfx.door();
+        document.querySelectorAll('#board .door').forEach(d => { d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash'); });
+      }, pulse ? 240 : 140);
+    }
+  }
   place(player, nx, ny, size);
   player.classList.toggle('big', next.big);
   hud();
-  if (next.won) win();
+  logNote();
+  if (next.won) win(); else checkStuck();
+}
+
+// 더는 집에 갈 수 없는 상태가 되면 바로 알려 주고 되돌리기를 권한다.
+function checkStuck() {
+  const stuck = firstStep(state) === null;
+  $('undo').classList.toggle('glow', stuck);
+  if (stuck) { $('msg').className = ''; $('msg').textContent = '여기서는 집에 못 가. 되돌리기를 눌러 봐'; }
 }
 
 // 지금 상태에서 집까지 가는 가장 짧은 길의 첫 걸음을 찾는다. 못 풀면 null, 너무 넓으면 undefined.
@@ -584,8 +736,9 @@ function firstStep(s0) {
 // 힌트는 두 단계다. 처음엔 풀 수 있는 상태인지만, 한 번 더 누르면 다음 걸음을 알려 준다.
 function hint() {
   if (state.won) return;
+  logNote('hint');
   const d = firstStep(state);
-  if (d === null) { $('msg').textContent = '여기서는 못 풀어. 되돌리기나 다시를 눌러'; clearHint(); sfx.no(); return; }
+  if (d === null) { $('msg').textContent = '여기서는 집에 못 가. 되돌리기를 눌러 봐'; clearHint(); sfx.no(); return; }
   if (d === undefined) { $('msg').textContent = '길을 찾는 데 너무 오래 걸려'; return; }
   if (hintStage === 0) { hintStage = 1; $('msg').textContent = '아직 풀 수 있어. 한 번 더 누르면 다음 걸음을 알려 줄게'; sfx.tap(); return; }
   const a = $('arrow') || document.createElement('div');
@@ -597,33 +750,44 @@ function hint() {
 }
 
 function win() {
-  const n = history.length, par = PAR[cur];
+  const n = history.length, par = LPAR[cur], lv = cur;
   const got = n <= par ? 3 : n <= par * 1.4 ? 2 : 1;
-  if (got > (stars[cur] || 0)) { stars[cur] = got; store.set('size-puzzle-stars-v3', JSON.stringify(stars)); }
-  const last = cur === LEVELS.length - 1;
+  if (got > (stars[cur] || 0)) { stars[cur] = got; store.set(SAVE, JSON.stringify(stars)); }
+  if (entry) { entry.clear = 1; entry.moves = n; entry.dur = Date.now() - entry.t; saveLog(); }
+  const last = cur === LV.length - 1;
   player.classList.add('home'); sfx.win();
+  burst(state.px, state.py, '#F6CA56'); kick('punch');
   setTimeout(() => {
-    if (!state.won || screen !== 'game') return;
+    if (!state.won || screen !== 'game' || cur !== lv) return;   // 그사이 다른 판으로 넘어갔으면 그만둔다
     $('stars').innerHTML = starRow(got);
     $('wintext').textContent = (last ? '모든 판을 풀었어. ' : '') + `${n}걸음` + (got === 3 ? ' · 가장 짧은 길' : ` · 가장 짧은 길은 ${par}걸음`);
     $('next').style.display = last ? 'none' : '';
+    // 다음 판을 작게 미리 보여 준다.
+    $('pvWrap').style.display = last ? 'none' : 'flex';
+    if (!last) {
+      const nx = parseLevel(LV[cur + 1]);
+      const s = Math.floor(Math.min(168 / nx.grid[0].length, 120 / nx.grid.length));
+      $('preview').className = 'tray w' + worldOf(cur + 1);
+      paint($('pvBoard'), nx.grid, s);
+      const c = chickEl(false); place(c, nx.px, nx.py, s); $('pvBoard').appendChild(c);
+    }
     document.querySelectorAll('.conf').forEach(c => c.remove());
-    for (let i = 0; i < 28; i++) {
+    for (let i = 0; i < 70; i++) {
       const c = document.createElement('div');
       c.className = 'conf';
       c.style.left = Math.random() * 100 + '%';
       c.style.background = ['#F6CA56', '#DD6851', '#9A84C4', '#A8BF83', '#fff'][i % 5];
-      c.style.animationDuration = 1.4 + Math.random() * 1.6 + 's';
-      c.style.animationDelay = Math.random() * 0.5 + 's';
+      c.style.animationDuration = 1.2 + Math.random() * 1.8 + 's';
+      c.style.animationDelay = Math.random() * 0.6 + 's';
       $('win').appendChild(c);
     }
     $('win').style.display = 'flex';
   }, 480);
 }
 
-function undo() { if (history.length && !state.won) { state = history.pop(); build(); } }
+function undo() { if (history.length && !state.won) { state = history.pop(); build(); logNote('undo'); } }
 $('undo').onclick = undo;
-$('reset').onclick = () => load(cur);
+$('reset').onclick = () => load(cur, true);
 $('hintBtn').onclick = hint;
 $('back').onclick = () => showMap();
 $('toMap').onclick = () => showMap();
@@ -631,15 +795,32 @@ $('next').onclick = () => load(cur + 1);
 $('mute').onclick = toggleSound;
 setSound();
 
+// 첫 판 조작 그림: 터치 기기는 좌우로 미는 손, 그 밖에는 방향키.
+$('coach').innerHTML = COARSE
+  ? '<svg class="hand" viewBox="0 0 24 24" fill="#304A36"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10l5.2 1.1A2.3 2.3 0 0 1 19 13.4l-.6 5.2A3 3 0 0 1 15.4 21h-3.9a3 3 0 0 1-2.4-1.2l-3.6-4.9a1.4 1.4 0 0 1 2.1-1.8L9 14.5z"/></svg>'
+  : '<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd>';
+
+/* 플레이 기록 보기 */
+$('logBtn').innerHTML = ico('<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 11h6M9 15h4"/>');
+$('logBtn').onclick = () => { $('logText').value = logText(); $('logView').style.display = 'flex'; };
+$('logClose').onclick = () => { $('logView').style.display = 'none'; };
+$('logClear').onclick = () => { log = []; entry = null; saveLog(); $('logText').value = logText(); };
+$('logCopy').onclick = () => {
+  const t = $('logText');
+  const done = () => { $('logCopy').textContent = '복사됨'; setTimeout(() => { $('logCopy').textContent = '복사'; }, 1200); };
+  const pick = () => { t.focus(); t.select(); };
+  try { navigator.clipboard.writeText(t.value).then(done, pick); } catch (e) { pick(); }
+};
+
 addEventListener('keydown', e => {
   if (screen !== 'game') return;
   const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
   if (d) { e.preventDefault(); step(d[0], d[1]); }
   else if (e.key === 'z' || e.key === 'Backspace') undo();
-  else if (e.key === 'r') load(cur);
+  else if (e.key === 'r') load(cur, true);
   else if (e.key === 'h') hint();
   else if (e.key === 'Escape') showMap();
-  else if (e.key === 'Enter' && state.won) (cur === LEVELS.length - 1 ? showMap() : load(cur + 1));
+  else if (e.key === 'Enter' && state.won) (cur === LV.length - 1 ? showMap() : load(cur + 1));
 });
 
 let sx = null, sy = null;
@@ -655,7 +836,7 @@ addEventListener('resize', () => { if (screen === 'game') build(); else if (scre
 // 새 버전이 올라와 화면이 다시 열려도 보던 곳으로 돌아온다.
 const hot = window.claude && window.claude.hot;
 function start(saved) {
-  if (saved && saved.screen === 'game' && saved.cur >= 0 && saved.cur < LEVELS.length && unlocked(saved.cur)) load(saved.cur);
+  if (saved && saved.screen === 'game' && saved.cur >= 0 && saved.cur < LV.length && unlocked(saved.cur)) load(saved.cur);
   else if (saved && saved.screen === 'map') showMap();
   else showHome();
 }
